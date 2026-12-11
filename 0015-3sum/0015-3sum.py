@@ -1,9 +1,9 @@
 class Solution:
     def threeSum(self, nums: list[int]) -> list[list[int]]:
         '''#BRUTEFORCE
-        nums=sorted(nums)
+        nums.sort()
         length=len(nums)
-        result=set()
+        result1=set()
         for i in range(length-2):
             for j in range(i+1,length-1):
                 for k in range(j+1,length):
@@ -12,16 +12,16 @@ class Solution:
                     number3=nums[k]
                     total=number1+number2+number3
                     if total==0:
-                        result.add((number1,number2,number3))
-        answer=[]
-        for i in result:
-            answer.append(list(i))
-        return answer'''
+                        result1.add((number1,number2,number3))
+        result2=[]
+        for i in result1:
+            result2.append(list(i))
+        return result2'''
 
         #OPTIMAL
-        nums=sorted(nums)
+        nums.sort()
         length=len(nums)
-        result=set()
+        result1=set()
         for left in range(length-2):
             middle=left+1
             right=length-1
@@ -31,14 +31,14 @@ class Solution:
                 number3=nums[right]
                 total=number1+number2+number3
                 if total==0:
-                    result.add((number1,number2,number3))
+                    result1.add((number1,number2,number3))
                     middle+=1
                     right-=1
                 elif total>0:
                     right-=1
                 else:
                     middle+=1
-        answer=[]
-        for i in result:
-            answer.append(list(i))
-        return(answer)
+        result2=[]
+        for i in result1:
+            result2.append(list(i))
+        return result2
