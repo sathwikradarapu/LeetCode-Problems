@@ -12,6 +12,7 @@ class Solution:
                     return result
         return result'''
 
+        #OPTIMAL
         hash_map={}
         length=len(numbers)
         for i in range(length):
