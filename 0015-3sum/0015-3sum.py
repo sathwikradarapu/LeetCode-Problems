@@ -4,23 +4,25 @@ class Solution:
         nums.sort()
         length=len(nums)
         result1=set()
-        for i in range(length-2):
-            for j in range(i+1,length-1):
-                for k in range(j+1,length):
-                    number1=nums[i]
-                    number2=nums[j]
-                    number3=nums[k]
+        for index1 in range(length-2):
+            for index2 in range(index1+1,length-1):
+                for index3 in range(index2+1,length):
+                    number1=nums[index1]
+                    number2=nums[index2]
+                    number3=nums[index3]
                     total=number1+number2+number3
                     if total==0:
                         result1.add((number1,number2,number3))
         result2=[]
-        for i in result1:
-            result2.append(list(i))
+        for tuples in result1:
+            lists=list(tuples)
+            result2.append(lists)
         return result2'''
 
         #OPTIMAL
         nums.sort()
         length=len(nums)
+        left=0
         result1=set()
         for left in range(length-2):
             middle=left+1
@@ -39,6 +41,7 @@ class Solution:
                 else:
                     middle+=1
         result2=[]
-        for i in result1:
-            result2.append(list(i))
+        for tuples in result1:
+            lists=list(tuples)
+            result2.append(lists)
         return result2
