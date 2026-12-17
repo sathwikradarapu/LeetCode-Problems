@@ -34,18 +34,18 @@ class Solution:
             nums[index]=2
             count2-=1
             index+=1'''
-    
+        
         #OPTIMAL2
         length=len(nums)
         left=0
-        middle=0
         right=length-1
+        middle=0
         while middle<=right:
             if nums[middle]==0:
-                nums[middle]=nums[left]
+                nums[middle]=1
                 nums[left]=0
-                left+=1
                 middle+=1
+                left+=1
             elif nums[middle]==1:
                 middle+=1
             else:
