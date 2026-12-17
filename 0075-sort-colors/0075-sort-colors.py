@@ -9,7 +9,7 @@ class Solution:
                     nums[index1]=nums[index2]
                     nums[index2]=temporary'''
         
-        #OPTIMAL1
+        '''#OPTIMAL1
         count0=0
         count1=0
         count2=0
@@ -33,6 +33,24 @@ class Solution:
         while count2>0:
             nums[index]=2
             count2-=1
-            index+=1
+            index+=1'''
+    
+        #OPTIMAL2
+        length=len(nums)
+        left=0
+        middle=0
+        right=length-1
+        while middle<=right:
+            if nums[middle]==0:
+                nums[middle]=nums[left]
+                nums[left]=0
+                left+=1
+                middle+=1
+            elif nums[middle]==1:
+                middle+=1
+            else:
+                nums[middle]=nums[right]
+                nums[right]=2
+                right-=1
     
         
