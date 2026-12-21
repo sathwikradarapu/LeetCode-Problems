@@ -6,7 +6,7 @@ class Solution:
                 nums.remove(number)
                 nums.append(number)'''
         
-        '''#OPTIMAL1
+        #OPTIMAL
         left=0
         right=0
         length=len(nums)
@@ -16,16 +16,9 @@ class Solution:
                 nums[left]=nums[right]
                 nums[right]=temp
                 left+=1
-            right+=1'''
+            right+=1
 
-        left=0
-        length=len(nums)
-        for right in range(length):
-            if nums[right]!=0:
-                temp=nums[left]
-                nums[left]=nums[right]
-                nums[right]=temp
-                left+=1
+       
                 
 
         
