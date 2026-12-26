@@ -1,6 +1,6 @@
 class Solution:
     def findMaxConsecutiveOnes(self, nums: list[int]) -> int:
-        #BRUTEFORCE
+        #OPTIMAL
         length=len(nums)
         count1=0
         count2=0
@@ -9,6 +9,8 @@ class Solution:
             if number==1:
                 count1+=1
             else:
+                count2=max(count1,count2)
                 count1=0
-            count2=max(count1,count2)
-        return count2
+        return max(count2,count1)
+
+        
